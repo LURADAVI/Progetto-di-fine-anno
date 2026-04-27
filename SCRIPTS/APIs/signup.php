@@ -1,40 +1,65 @@
 <?php
+
 header('Content-Type: application/json');
 
-include 'db_connection.php';
+require_once 'connection.php';
 
-// Recupero dati
-$nome = $_POST['nome'] ?? '';
-$cognome = $_POST['cognome'] ?? '';
-$email = $_POST['email'] ?? '';
-$password = $_POST['password'] ?? '';
-$data_nascita = $_POST['data_nascita'] ?? '';
-$telefono = $_POST['telefono'] ?? '';
-
-// Validazione base
-if (!$nome || !$cognome || !$email || !$password) {
-    echo json_encode(["status" =>-1,"message" => "Campi obbligatori mancanti"]);
+if (!$conn) {
+    echo json_encode([
+        "success" => 0,
+        "message" => "Connessione database non disponibile"
+    ]);
     exit;
 }
 
-// Controllo email già esistente
-$stmt = $conn->prepare("SELECT id FROM utenti WHERE email = ?");
-$stmt->bind_param("s", $email);
-$stmt->execute();
-$result = $stmt->get_result();
+// Recupero dati
+$nome = trim($_POST['nome'] ?? '');
+$cognome = trim($_POST['cognome'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$password = $_POST['password'] ?? '';
+$data_nascita = $_POST['data_nascita'] ?? '';
+$telefono = trim($_POST['telefono'] ?? '');
 
-if ($result->num_rows > 0) {
+// Validazione base
+if ($nome === '' || $cognome === '' || $email === '' || $password === '') {
+    echo json_encode([
+        "success" => 0,
+        "message" => "Campi obbligatori mancanti"
+    ]);
+    exit;
+}
+
+// Controllo email esistente
+$result = $conn->query("SELECT id FROM users WHERE email = '$email'");
+
+if ($result->num_rows > 0){
     echo json_encode(["success" => 0,"message" => "Email già registrata"]);
     exit;
 }
 
-// Hash password
-$password_hash = md5($password);
+//hashing password
+$password_hash = password_hash($password, PASSWORD_DEFAULT);
 
 // Inserimento utente
-$stmt = $conn->prepare("INSERT INTO utenti (nome, cognome, email, password, data_nascita, telefono) VALUES (?, ?, ?, ?, ?, ?)");
+$stmt = $conn->prepare("
+    INSERT INTO users (first_name, last_name, email, password, dob, telephone)
+    VALUES (?, ?, ?, ?, ?, ?)
+");
 
-$stmt->bind_param("ssssss", $nome, $cognome, $email, $password_hash, $data_nascita, $telefono);
+if (!$stmt) {
+    echo json_encode(["success" => 0, "message" => $conn->error]);
+    exit;
+}
+
+$stmt->bind_param(
+    "ssssss",
+    $nome,
+    $cognome,
+    $email,
+    $password_hash,
+    $data_nascita,
+    $telefono
+);
 
 if ($stmt->execute()) {
     echo json_encode(["success" => 1,"message" => "Registrazione completata"]);
@@ -42,3 +67,5 @@ if ($stmt->execute()) {
 else{
     echo json_encode(["success" => 0,"message" => "Errore durante la registrazione"]);
 }
+
+exit;

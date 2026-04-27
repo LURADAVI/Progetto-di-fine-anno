@@ -2,7 +2,6 @@ $(document).ready(function () {
 
     $("#sendBtn").click(function () {
 
-        // Raccolta dati
         let dati = {
             nome: $("#nome").val(),
             cognome: $("#cognome").val(),
@@ -12,25 +11,27 @@ $(document).ready(function () {
             telefono: $("#telefono").val()
         };
 
-        // Controllo base (opzionale)
+        // Validazione base
         if (!dati.nome || !dati.cognome || !dati.email || !dati.password) {
             alert("Compila tutti i campi obbligatori");
             return;
         }
 
-        // Chiamata AJAX
         $.ajax({
-            url: "../SCRIPTS7APIs/signup.php",
+            url: "../SCRIPTS/APIs/signup.php",
             method: "POST",
             data: dati,
-            dataType: "json",
+
+            // NON forziamo JSON per evitare crash invisibili
+            dataType: "text",
 
             success: function (response) {
-               console.log(response);
+                console.log(response);
             },
 
             error: function (xhr, status, error) {
-                console.error(error);
+                console.error("AJAX ERROR:", error);
+                console.log(xhr.responseText);
                 alert("Errore nella richiesta al server");
             }
         });
