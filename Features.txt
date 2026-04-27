@@ -1,0 +1,15 @@
+LOGIN 
+
+SIGNUP:
+	- inserire solo dati essenziali (nome, cognome, email, password, telefono, dob)
+	
+PROFILE PAGE
+	- si vedono le informazioni dell'account
+	- posso mettere la foto profilo
+
+HOMEPAGE
+	- in alto: NAVBAR:
+		- sinistra:		logo del sito
+		- centro:		barra di ricerca
+		- destra:		accesso al profilo e dopo login mostra le info essenziali 
+	- in centro: 
