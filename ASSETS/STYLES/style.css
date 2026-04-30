@@ -1,0 +1,18 @@
+.container{
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 5px;
+    margin-top: 5px;
+    max-width: 98rem;
+
+}
+
+
+.card{
+    border-color: black;
+    border-style: solid;
+    border-width: 2px;
+
+    padding: 2rem 2.5rem;
+}
+

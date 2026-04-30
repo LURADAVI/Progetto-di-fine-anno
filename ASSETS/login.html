@@ -3,25 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="STYLES/style.css">
+    <link rel="stylesheet" href="STYLES/signpages.css">
     <title>Document</title>
 </head>
 <body>
-    <div class="form-container">
-        <div class="item-container">
-            <label for="">email</label>
-            <input type="text" id="email">
-        </div>
+    <div class="container container-form">
+        <div class="card card-form">
+            <div class="container-item" id="logo">
+                <img src="IMAGES/DigiShelf/logo-simplify.png" alt="logo">
+            </div>
 
-        <div class="item-container">
-            <label for="">password</label>
-            <input type="password" id="password">
-        </div>
+            <div class="container-item">
+                <input type="text" id="email" placeholder="user@example.com" style="width: max-content;">
+            </div>
+    
+            <div class="container-item">
+                <input type="password" id="password" placeholder="password" style="width: max-content;">
+            </div>
+    
+            <div class="container-item">
+                <button id="btn-login">LOGIN</button>
+            </div>
 
-        <div class="item-container">
-            <button id="sendBtn">invia</button>
+            <div class="container-item or">
+                or
+            </div>
+            
+            <div class="container-item">
+                <button id="btn-signup">SIGNUP</button>
+            </div>
         </div>
-
-        <a href="signup.html">Non hai un account? Registrati</a>
     </div>
 
     <!--jquery-->

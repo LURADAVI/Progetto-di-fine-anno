@@ -1,6 +1,6 @@
 $(document).ready(function() {
 
-    $("#sendBtn").on("click", function() {
+    $("#btn-login").on("click", function() {
 
         const email = $("#email").val().trim();
         const password = $("#password").val().trim();
@@ -32,6 +32,10 @@ $(document).ready(function() {
             }
         });
 
+    });
+
+    $("#btn-signup").on("click", function(){
+        window.location.href = "signup.html";
     });
 
 });

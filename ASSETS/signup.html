@@ -3,36 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
+    <link rel="stylesheet" href="STYLES/style.css">
+    <link rel="stylesheet" href="STYLES/signpages.css">
+    <title>Signup</title>
 </head>
 <body>
+    <div class="container container-form">
+        <div class="card card-form">
+            <div class="container-item" id="logo">
+                <img src="IMAGES/DigiShelf/logo-simplify.png" alt="logo">
+            </div>
 
-<div id="login-box">
+            <div class="container-item">
+                <label for="#nome">Nome: </label>
+                <input type="text" id="nome" placeholder="John">
+            </div>
 
-    <h2>Registrazione</h2>
+            <div class="container-item">
+                <label for="#cognome">Cognome: </label>
+                <input type="text" id="cognome" placeholder="Doe">
+            </div>
 
-    <input type="text" id="nome" placeholder="Nome">
-    <br><br>
+            <div class="container-item">
+                <label for="#email">Email: </label>
+                <input type="text" id="email" placeholder="user@example.com">
+            </div>
+    
+            <div class="container-item">
+                <label for="#password">Password: </label>
+                <input type="password" id="password">
+            </div>
 
-    <input type="text" id="cognome" placeholder="Cognome">
-    <br><br>
+            <div class="container-item">
+                <label for="#data_nascita">Data di nascita:</label>
+                <input type="date" id="data_nascita">
+            </div>
 
-    <input type="email" id="email" placeholder="Email">
-    <br><br>
+            <div class="container-item">
+                <label for="#telefono">Telefono (facoltativo)</label>
+                <input type="tel" id="telefono">
+            </div>
+            
+            <div class="container-item">
+                <button id="btn-signup">SIGNUP</button>
+            </div>
+        </div>
+    </div>
 
-    <input type="password" id="password" placeholder="Password">
-    <br><br>
-
-    <label for="data_nascita">Data di nascita:</label>
-    <input type="date" id="data_nascita">
-    <br><br>
-
-    <input type="tel" id="telefono" placeholder="Telefono (facoltativo)">
-    <br><br>
-
-    <button id="sendBtn">Invia</button>
-
-</div>
      <!--jquery-->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="../SCRIPTS/JS/signup.js"></script>

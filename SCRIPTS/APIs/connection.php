@@ -1,6 +1,6 @@
 <?php
 
-$conn = new mysqli("localhost", "root", "", "ecommerce_site");
+$conn = new mysqli("localhost", "root", "", "ecommerce_site", 3306);
 
 if ($conn->connect_error) {
     // NON stampiamo HTML/JSON qui, solo blocchiamo

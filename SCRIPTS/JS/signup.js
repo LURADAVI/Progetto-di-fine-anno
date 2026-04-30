@@ -1,6 +1,6 @@
 $(document).ready(function () {
 
-    $("#sendBtn").click(function () {
+    $("#btn-signup").click(function () {
 
         let dati = {
             nome: $("#nome").val(),
