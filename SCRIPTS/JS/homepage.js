@@ -1,41 +1,30 @@
-// filepath: ../JS/homepage.js
 
-document.addEventListener('DOMContentLoaded', function() {
+
+$(document).ready(function() {
     loadCategories();
 });
 
 function loadCategories() {
-    const xhr = new XMLHttpRequest();
-    xhr.open('GET', '../SCRIPTS/APIs/categories.php', true);
-    
-    xhr.onload = function() {
-        if (xhr.status === 200) {
-            try {
-                const categories = JSON.parse(xhr.responseText);
-                renderCategories(categories);
-            } catch (e) {
-                console.error('Errore nel parsing JSON:', e);
-            }
-        } else {
-            console.error('Errore nella richiesta:', xhr.status);
+    $.ajax({
+        url: '../SCRIPTS/APIs/categories.php',
+        method: 'GET',
+        dataType: 'json',
+        success: function(response){
+            console.log(response);
+        },
+        error: function(xhr, status, error) {
+            console.error("errore. "+error);
         }
-    };
-    
-    xhr.onerror = function() {
-        console.error('Errore di connessione');
-    };
-    
-    xhr.send();
+    });
 }
 
 function renderCategories(categories) {
-    const container = document.getElementById('categories-container');
-    if (!container) return;
-    
+    const $container = $('#categories-container');
+    if ($container.length === 0) return;
+
     // Mappa icone per categoria
     const iconMap = {
         'elettronica': 'bi-laptop',
-        'elettronica': 'bi-phone',
         'casa': 'bi-house-door',
         'giochi': 'bi-controller',
         'sport': 'bi-bicycle',
@@ -47,21 +36,22 @@ function renderCategories(categories) {
         'food': 'bi-cup-straw',
         'default': 'bi-grid'
     };
-    
-    // Trova l'icona appropriata per ogni categoria
+
     function getIcon(categoryName) {
         const lowerName = categoryName.toLowerCase();
-        for (const [key, icon] of Object.entries(iconMap)) {
+        for (const key in iconMap) {
             if (lowerName.includes(key)) {
-                return icon;
+                return iconMap[key];
             }
         }
-        return 'bi-grid';
+        return iconMap['default'];
     }
-    
+
     let html = '';
-    categories.forEach(function(category) {
+
+    $.each(categories, function(index, category) {
         const icon = getIcon(category.name);
+
         html += `
             <div class="col-6 col-md-3">
                 <div class="category-card p-4 text-center border" style="cursor: pointer;" onclick="filterByCategory(${category.id})">
@@ -71,11 +61,11 @@ function renderCategories(categories) {
             </div>
         `;
     });
-    
-    container.innerHTML = html;
+
+    $container.html(html);
 }
 
 function filterByCategory(categoryId) {
     console.log('Filtra per categoria:', categoryId);
-    // Qui puoi implementare il filtro dei prodotti per categoria
+    // Implementa qui il filtro prodotti
 }
