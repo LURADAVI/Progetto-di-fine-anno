@@ -3,9 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="STYLES/style.css">
+    <link rel="stylesheet" href="STYLES/userinfo.css">
+    <title>Profilo Utente</title>
 </head>
 <body>
+
+    <div class="layout">
+        <div class="layout-info">
+            <div class="container container-info">
+                <div class="card card-info">
+                    <h1>Dati Anagrafici</h1>
+                    <div class="card-info2">
+                        <div>Nome <div class="item" id="name"></div></div>
+                        <div>Cognome <div class="item" id="lastname"></div></div>
+                        <div>Data di nascita <div class="item" id="dob"></div></div>
+                        <div>Telefono <div class="item" id="telephone"></div></div>
+                    </div>
+                    <div class="card-modify">
+                        <div>
+                            <button class="btn btn-primary">MODIFICA</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container container-info">
+                <div class="card card-info">
+                    <div class="card-info2">
+                        <div>Email <div class="item" id="email"></div></div>
+                        <!-- <div>Password <div class="item">ciao</div></div> -->
+                    </div>
+                    <div class="card-modify">
+                        <div>
+                            <button class="btn btn-primary">MODIFICA</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container container-info">
+                <div class="card card-address">
+                    <h1>Indirizzi</h1>
+                    <div class="addresses-list" id="addresses">
+
+                        <div class="address-card">
+                            <div class="address-info">
+                                <span class="address-main">Via Roma 12</span>
+                                <span class="address-secondary">20100 Milano — Italia</span>
+                            </div>
+                            <div class="address-actions">
+                                <button class="btn btn-primary btn-small">MODIFICA</button>
+                                <button class="btn btn-default-active btn-small" disabled>✓ PREDEFINITO</button>
+                            </div>
+                        </div>
+
+                        <div class="address-card">
+                            <div class="address-info">
+                                <span class="address-main">Corso Venezia 5</span>
+                                <span class="address-secondary">20121 Milano — Italia</span>
+                            </div>
+                            <div class="address-actions">
+                                <button class="btn btn-primary btn-small">MODIFICA</button>
+                                <button class="btn btn-outline btn-small">IMPOSTA PREDEFINITO</button>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="card-modify">
+                        <button class="btn btn-primary">+ AGGIUNGI</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="layout-profileimg">
+
+            <div class="profileimg">
+                <img src="./IMAGES/Users_images/logo-simplify.png" alt="immagine profilo" id="profile_img">
+            </div>
+
+            <div>
+                <button class="btn btn-primary">MODIFICA</button>
+            </div>
+        </div>
+        
+    </div>
+
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="../SCRIPTS/JS/userpage.js"></script>
 </body>

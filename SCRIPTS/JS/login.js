@@ -21,7 +21,7 @@ $(document).ready(function() {
             success: function(response) {
                 console.log(response);
 
-                if(response.status == 1){
+                if(response.status === 1){
                     window.location.href = "homepage.html";
                 } else {
                     console.error(response.message);

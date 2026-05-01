@@ -222,35 +222,6 @@ CREATE TABLE order_details (
     FOREIGN KEY (id_variant) REFERENCES product_variants(id)
 );
 
--- ===================== CART =====================
-CREATE TABLE cart_statuses (
-    id      INT          PRIMARY KEY AUTO_INCREMENT,
-    descriz VARCHAR(100) NOT NULL
-);
-
-CREATE TABLE carts (
-    id         INT       PRIMARY KEY AUTO_INCREMENT,
-    id_user    INT       NOT NULL,
-    id_status  INT       NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-    FOREIGN KEY (id_user)   REFERENCES users(id),
-    FOREIGN KEY (id_status) REFERENCES cart_statuses(id)
-);
-
-CREATE TABLE cart_items (
-    id         INT       PRIMARY KEY AUTO_INCREMENT,
-    id_cart    INT       NOT NULL,
-    id_variant INT       NOT NULL,
-    quantity   INT       NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
-    UNIQUE (id_cart, id_variant),
-
-    FOREIGN KEY (id_cart)    REFERENCES carts(id),
-    FOREIGN KEY (id_variant) REFERENCES product_variants(id)
-);
-
 -- ===================== PAYMENTS =====================
 CREATE TABLE payment_methods (
     id      INT          PRIMARY KEY AUTO_INCREMENT,

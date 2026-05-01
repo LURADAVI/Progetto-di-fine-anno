@@ -1,18 +1,54 @@
-.container{
-    margin-left: 10px;
-    margin-right: 10px;
-    margin-bottom: 5px;
-    margin-top: 5px;
-    max-width: 98rem;
-
+:root{
+    --primary-color-100: #cfe2ff;
+    --primary-color-200: #9ec5fe;
+    --primary-color-300: #6ea8fe;
+    --primary-color-400: #3d8bfd;
+    --primary-color-500: #0d6efd;
+    --primary-color-600: #0a58ca;
+    --primary-color-700: #084298;
+    --primary-color-800: #052c65;
+    --primary-color-900: #031633;
 }
 
+body{
+    font-size: 18px;
+    font-family: 'Segoe UI';
+}
+
+.container{
+    margin: 10px;
+    max-width: 98rem;
+}
 
 .card{
-    border-color: black;
-    border-style: solid;
-    border-width: 2px;
-
+    box-shadow: 0px 0px 25px 13px #cccccc;
+    border-radius: 20px;
+    border: 0;
     padding: 2rem 2.5rem;
 }
 
+.btn{
+    background-color: inherit;
+    border-color: inherit;
+    border-style: solid;
+    padding-left: 10px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    transition: background-color 0.15s ease;
+    font-size: 18px;
+    font-family: 'Segoe UI';
+    width: auto;
+    cursor: pointer;
+}
+
+.btn-primary{
+    background-color: var(--primary-color-500);
+    color: white;
+    border-radius: 10px;
+}
+.btn-primary:hover{
+    background-color: var(--primary-color-600);
+}
+.btn-primary:active{
+    background-color: var(--primary-color-700);
+}

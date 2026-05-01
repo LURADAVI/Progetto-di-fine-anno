@@ -1,14 +1,8 @@
 body{
-
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-
-    
-    font-size: 18px;
-    font-family:'Segoe UI';
-
 }
 
 .container-form{
@@ -57,33 +51,6 @@ body{
 
     
 }
-
-.container-item button{
-    --bg-color: #e0e0e0;
-
-    background-color: var(--bg-color);
-    border-radius: 7px;
-    border-width: 0;
-
-    width: 50%;
-    max-width: 50%;
-
-    /* padding-left: 10px; */
-    padding-top: 5px;
-    padding-bottom: 5px;
-
-    font-family: inherit;
-    font-size: inherit;
-    
-    transition: background-color 0.15s ease;
-}
-.container-item button:hover{
-    background-color: #cccccc;
-}
-.container-item button:active{
-    background-color: #b7b7b7;
-}
-
 
 .container-item.or{
     border: 0;

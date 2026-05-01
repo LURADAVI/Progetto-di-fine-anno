@@ -25,7 +25,7 @@ if(!$result || $result->num_rows === 0){
 $user = $result->fetch_assoc();
 
 //password sbagliata
-if($password !== $user['password']){
+if(!password_verify($password, $user['password'])){
     echo json_encode(["status" => 0,"message" => "Password errata"]);
     exit;
 }
