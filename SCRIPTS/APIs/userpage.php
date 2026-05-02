@@ -12,7 +12,7 @@
         
         $user = $res->fetch_assoc();
 
-        $sql = "SELECT a.id, country, city, street_name, house_number, postal_code 
+        $sql = "SELECT a.id, country, city, street_name, house_number, postal_code, ua.id_type 
                  FROM addresses as a INNER JOIN user_addresses AS ua ON a.id = ua.id_address
                                      INNER JOIN users AS u ON ua.id_user = u.id
                                      INNER JOIN address_types AS adt ON ua.id_type = adt.id
