@@ -70,7 +70,7 @@
 
                     </div>
                     <div class="card-modify">
-                        <button class="btn btn-primary">+ AGGIUNGI</button>
+                        <button class="btn btn-primary" id="btn-add-address">+ AGGIUNGI</button>
                     </div>
                 </div>
             </div>
@@ -84,6 +84,35 @@
 
             <div>
                 <button class="btn btn-primary">MODIFICA</button>
+            </div>
+        </div>
+
+        <div id="modal-overlay" style="display:none;">
+            <div id="modal-address">
+                <h3>Aggiungi indirizzo</h3>
+                <div class="modal-body">
+                    <!-- <label>Stato</label>
+                    <input type="text" id="input-stato" placeholder="Italia"> -->
+                    
+                    <label>Città</label>
+                    <input type="text" id="input-citta" placeholder="Milano" autocomplete="off">
+                    <ul id="citta-suggestions" class="suggestions-list"></ul>
+
+                    <label>Via</label>
+                    <input type="text" id="input-via" placeholder="Via Roma" autocomplete="off" disabled>
+                    <ul id="via-suggestions" class="suggestions-list"></ul>
+
+                    <label>Numero civico</label>
+                    <input type="text" id="input-civico" placeholder="12">
+
+                    <label>CAP</label>
+                    <input type="text" id="input-cap" placeholder="20100">
+
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="btn-save-address">SALVA</button>
+                    <button class="btn btn-outline" id="btn-close-modal">ANNULLA</button>
+                </div>
             </div>
         </div>
         
