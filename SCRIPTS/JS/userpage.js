@@ -5,8 +5,11 @@ $(document).ready(function(){
         dataType: 'json',
         success: function(response){
             if(response.status == 0){
-                window.location.href = "../ASSETS/login.html";
-            } else {
+
+                //user non loggato, porta all pagina di login
+                window.location.replace("../ASSETS/login.html");
+            }
+            else {
                 const user = response.user;
                 $("#email").text(user.email);
                 $("#name").text(user.first_name);
