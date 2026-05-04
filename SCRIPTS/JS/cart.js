@@ -1,6 +1,6 @@
 $(document).ready(function() {
     $.ajax({
-        url: '../SCRIPTS/APIs/cart/cart.php', 
+        url: '../SCRIPTS/APIs/cart/getcart.php', 
         type: 'GET',                       
         dataType: 'json',   
         success: function(response) {
