@@ -1,0 +1,39 @@
+<?php
+header('Content-Type: application/json');
+
+require_once 'connection.php';
+
+$sql = "
+    SELECT 
+        p.id,
+        p.descriz as product_name,
+        SUM(od.quantity) as total_sold,
+        pv.price,
+        pv.discount_percent
+    FROM products p
+    JOIN product_variants pv ON p.id = pv.id_product
+    JOIN order_details od ON pv.id = od.id_variant
+    GROUP BY p.id, pv.id
+    ORDER BY total_sold DESC
+    LIMIT 10
+";
+
+$result = $conn->query($sql);
+$products = [];
+
+if ($result && $result->num_rows > 0) {
+    while ($row = $result->fetch_assoc()) {
+        $final_price = $row['price'] * (1 - $row['discount_percent'] / 100);
+        $products[] = [
+            'id' => (int)$row['id'],
+            'name' => $row['product_name'],
+            'total_sold' => (int)$row['total_sold'],
+            'price' => (float)$row['price'],
+            'discount_percent' => (float)$row['discount_percent'],
+            'final_price' => round($final_price, 2)
+        ];
+    }
+}
+
+echo json_encode($products);
+$conn->close();
