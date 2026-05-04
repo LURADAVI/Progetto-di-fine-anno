@@ -3,7 +3,7 @@ function loadTopProducts() {
         url: '../SCRIPTS/APIs/top_products.php',
         method: 'GET',
         dataType: 'json',
-        success: function(response) {
+        success: function(response){
             showTopProducts(response);
         },
         error: function(xhr, status, error) {
@@ -13,7 +13,7 @@ function loadTopProducts() {
 }
 
 function showTopProducts(data) {
-    const container = $('#top-products-container');
+    const container = $('#most-buyed');
     if (!container.length) return;
 
     if (!Array.isArray(data) || data.length === 0) {
@@ -55,3 +55,4 @@ function showTopProducts(data) {
 $(document).ready(function() {
     loadTopProducts();
 });
+
