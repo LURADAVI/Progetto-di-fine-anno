@@ -21,5 +21,5 @@ function loadCategories() {
 }
 
 function showCategories(data){
-
+    
 }
