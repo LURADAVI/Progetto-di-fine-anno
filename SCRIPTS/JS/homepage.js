@@ -4,7 +4,7 @@ $(document).ready(function() {
     loadCategories();
 });
 
-function loadCategories() {
+function loadCategories(){
     $.ajax({
         url: '../SCRIPTS/APIs/categories.php',
         method: 'GET',
