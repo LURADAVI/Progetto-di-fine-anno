@@ -34,6 +34,10 @@ if ($result && $result->num_rows > 0) {
         ];
     }
 }
+else{
+    echo json_encode(["status"=>0,"message"=>"non sono presenti prodotti"]);
+    exit();
+}
 
 echo json_encode($products);
 $conn->close();
