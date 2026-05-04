@@ -5,7 +5,7 @@ $(document).ready(function() {
     const prodottoId = urlParams.get('productid');
 
     $.ajax({
-        url: "../SCRIPTS/APIs/product.php",
+        url: "../SCRIPTS/APIs/products/product.php",
         type: "POST",
         data : {
             productid = prodottoId
