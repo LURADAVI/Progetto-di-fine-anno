@@ -1,7 +1,31 @@
-
-
 $(document).ready(function() {
     loadCategories();
+
+    $("#btn-login").on("click", function(){
+        $.ajax({
+            url: '../SCRIPTS/APIs/userpage.php',
+            dataType: 'json',
+            success: function(response){
+                if(response.status == 0){
+                    window.location.replace("../ASSETS/login.html");
+                }else{
+                    window.location.replace("../ASSETS/userpage.html");
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error(error);
+            }
+        });
+    });
+
+    $("#btn-search").on("click", function(){
+        const q = $("#search-input").val().trim();
+        if(q) window.location.href = "search.html?q=" + encodeURIComponent(q);
+    });
+
+    $("#search-input").on("keydown", function(e){
+        if(e.key === "Enter") $("#btn-search").click();
+    });
 });
 
 function loadCategories() {
@@ -38,6 +62,7 @@ function showCategories(data){
         'giardino': 'bi-flower1',
         'beauty': 'bi-heart-pulse',
         'food': 'bi-cup-straw',
+        'cibo': 'bi-cup-straw',
         'default': 'bi-grid'
     };
 
@@ -64,4 +89,8 @@ function showCategories(data){
     }).join('');
 
     container.html(html);
+}
+
+function filterByCategory(id) {
+    window.location.href = "search.html?category=" + id;
 }

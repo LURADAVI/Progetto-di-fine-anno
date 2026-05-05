@@ -3,59 +3,88 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="STYLES/style.css">
-    <link rel="stylesheet" href="STYLES/signpages.css">
-    <title>Signup</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Signup - DigiShelf</title>
+    <style>
+        body {
+            min-height: 100vh;
+            background-color: #f0f4ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card-form {
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 460px;
+            padding: 2.5rem 2rem;
+        }
+
+        .logo-img {
+            height: 7rem;
+            object-fit: contain;
+        }
+    </style>
 </head>
 <body>
-    <div class="container container-form">
-        <div class="card card-form">
-            <div class="container-item" id="logo">
-                <img src="IMAGES/DigiShelf/logo-simplify.png" alt="logo">
-            </div>
 
-            <div class="container-item">
-                <label for="#nome">Nome: </label>
-                <input type="text" id="nome" placeholder="John">
-            </div>
+    <div class="card card-form">
 
-            <div class="container-item">
-                <label for="#cognome">Cognome: </label>
-                <input type="text" id="cognome" placeholder="Doe">
-            </div>
+        <!-- Logo -->
+        <div class="text-center mb-4">
+            <img src="IMAGES/DigiShelf/logo-simplify.png" alt="Logo" class="logo-img">
+        </div>
 
-            <div class="container-item">
-                <label for="#email">Email: </label>
-                <input type="text" id="email" placeholder="user@example.com">
+        <!-- Nome e Cognome affiancati -->
+        <div class="row g-2 mb-3">
+            <div class="col">
+                <input type="text" id="nome" class="form-control" placeholder="Nome">
             </div>
-    
-            <div class="container-item">
-                <label for="#password">Password: </label>
-                <input type="password" id="password">
-            </div>
-
-            <div class="container-item">
-                <label for="#data_nascita">Data di nascita:</label>
-                <input type="date" id="data_nascita">
-            </div>
-
-            <div class="container-item">
-                <label for="#telefono">Telefono (facoltativo)</label>
-                <input type="tel" id="telefono">
-            </div>
-            
-            <div class="container-item">
-                <button class="btn btn-primary" id="btn-signup">SIGNUP</button>
-            </div>
-
-            <div class="container-item">
-                <p><a href="../ASSETS/login.html">Hai già un account? Accedi</a></p>
+            <div class="col">
+                <input type="text" id="cognome" class="form-control" placeholder="Cognome">
             </div>
         </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <input type="text" id="email" class="form-control" placeholder="user@example.com">
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+            <input type="password" id="password" class="form-control" placeholder="Password">
+        </div>
+
+        <!-- Data di nascita -->
+        <div class="mb-3">
+            <label for="data_nascita" class="form-label text-muted small">Data di nascita</label>
+            <input type="date" id="data_nascita" class="form-control">
+        </div>
+
+        <!-- Telefono -->
+        <div class="mb-4">
+            <input type="tel" id="telefono" class="form-control" placeholder="Telefono (facoltativo)">
+        </div>
+
+        <!-- Signup -->
+        <div class="d-grid mb-3">
+            <button class="btn btn-primary fw-semibold" id="btn-signup">SIGNUP</button>
+        </div>
+
+        <!-- Link login -->
+        <p class="text-center mb-0">
+            <a href="../ASSETS/login.html" class="text-secondary small">Hai già un account? Accedi</a>
+        </p>
+
     </div>
 
-     <!--jquery-->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../SCRIPTS/JS/signup.js"></script>
 </body>
 </html>

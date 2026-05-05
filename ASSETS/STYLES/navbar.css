@@ -1,0 +1,85 @@
+body, html {
+    margin: 0;
+    padding: 0;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    width: 100%; /* Meglio 100% di 100vw per evitare scroll orizzontali */
+    height: 80px; /* Un'altezza più realistica per una navbar */
+    
+    background-color: white;
+    
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    
+    /* Se la navbar è dentro la grid: */
+    grid-column: 1 / -1; /* Occupa tutte le colonne se vuoi che sia orizzontale */
+    align-self: start;
+    box-shadow: 0 1px 10px 0px rgba(0, 0, 0, 0.5);
+
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.navbar .logo{
+    width: 20%;
+    height: 80%;
+    display: flex;
+    align-items: center;
+
+    margin-left: 10px;
+}
+
+.navbar .logo img {
+    aspect-ratio: 1 / -1;
+    height: 100%;  
+    width: auto;   
+    max-width: 100%;
+}
+
+.navbar .searchbar {
+    width: 60%;
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+    position: relative; /* AGGIUNTO: Necessario per l'icona assoluta */
+    align-items: center; /* AGGIUNTO: Centra l'icona verticalmente */
+}
+
+.navbar .searchbar input {
+    width: 100%;
+    max-width: 600px; 
+    border: 2px solid var(--primary-color-500); /* Sintassi più pulita */
+    border-radius: 10px;
+    padding: 7px 50px 7px 15px;
+    outline: none;
+    box-sizing: border-box; 
+    font-family: inherit;
+    font-size: inherit;
+}
+
+.navbar .searchbar .bi-search {
+    position: absolute;
+    
+    /* MODIFICATO: Se l'input è max 600px e centrato, usiamo un calcolo fisso o dinamico */
+    /* Se l'input è al 100% della searchbar, l'icona deve stare a destra del contenitore */
+    right: calc(50% - 300px + 15px);
+    
+    /* Se vuoi che rimanga "agganciata" al bordo del max-width (600px): */
+    /* right: calc(50% - 300px + 15px); <- Alternativa se preferisci */
+
+    color: var(--primary-color-500);
+    font-size: 1.1rem;
+    pointer-events: none;
+}
+
+.navbar .info{
+    width: 20%;
+    display: flex;
+    justify-content: end;
+    padding-right: 10px;
+    gap: 5%;
+}

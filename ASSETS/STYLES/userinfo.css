@@ -151,6 +151,9 @@ body{}
 }
 
 .layout-profileimg{
+    position:sticky;    /* forse da togliere */
+    top: 1rem;          /* forse da togliere */
+
     grid-column: 2;
     display: flex;
     flex-direction: column;
@@ -158,6 +161,8 @@ body{}
     justify-content: flex-start;
     padding-top: 1rem;
     gap: 12px;
+
+    align-self: start;  /* forse da togliere */
 }
 
 

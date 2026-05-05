@@ -8,6 +8,18 @@
     --primary-color-700: #084298;
     --primary-color-800: #052c65;
     --primary-color-900: #031633;
+
+    --danger-color-100: #f8d7da;
+    --danger-color-200: #f1aeb5;
+    --danger-color-300: #ea868f;
+    --danger-color-400: #e35d6a;
+    --danger-color-500: #dc3545;
+    --danger-color-600: #b02a37;
+    --danger-color-700: #842029;
+    --danger-color-800: #58151c;
+    --danger-color-900: #2c0b0e;
+
+
 }
 
 body{
@@ -17,14 +29,23 @@ body{
 
 .container{
     margin: 10px;
-    max-width: 98rem;
+    max-width: 100%;
+    z-index: 1;
 }
 
 .card{
-    box-shadow: 0px 0px 25px 13px #cccccc;
-    border-radius: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-items: center;
+    /* align-items: center; */
+    box-shadow: 0px 0px 25px 5px #cccccc;
+    background-color: white;
+    border-radius: 2em;
     border: 0;
-    padding: 2rem 2.5rem;
+    width: 100%;
+    height: 100%;
+    padding: 1rem 1.5rem;
 }
 
 .btn{
@@ -32,6 +53,7 @@ body{
     border-color: inherit;
     border-style: solid;
     padding-left: 10px;
+    padding-right: 10px;
     padding-top: 5px;
     padding-bottom: 5px;
     transition: background-color 0.15s ease;
@@ -44,11 +66,24 @@ body{
 .btn-primary{
     background-color: var(--primary-color-500);
     color: white;
-    border-radius: 10px;
+    border-radius: 0.5em;
 }
 .btn-primary:hover{
     background-color: var(--primary-color-600);
 }
 .btn-primary:active{
     background-color: var(--primary-color-700);
+}
+
+.btn-danger{
+    background-color: var(--danger-color-500);
+    color: white;
+    border-radius: 0.5em;
+}
+
+.btn-danger:hover{
+    background-color: var(--danger-color-600);
+}
+.btn-danger:active{
+    background-color: var(--danger-color-700);
 }
