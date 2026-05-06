@@ -7,12 +7,29 @@
         echo json_encode(["status"=>-1,"message"=>"user non loggato"]);
         exit;
     }
+
+    $cart_id = $_SESSION["cart_id"];
     
-    $user_id = $_SESSION["user_id"];
-    //acqusizione dei prodotti carrello dello user
-    $query = "SELECT * FROM orders o ";
-    $query .= "INNER JOIN order_details od ON o.id = od.orderid ";
-    $query .= "WHERE o.userid = $user_id AND o.statusid = 0";
+    //acqusizione dei prodotti dal carrello dello user
+    $cart_id = $_SESSION["cart_id"];
+    
+    $query = "SELECT 
+                p.nome, 
+                p.description, 
+                pv.price, 
+                pi.url_image 
+              FROM orders o
+              INNER JOIN order_details od ON o.id = od.id_order 
+              INNER JOIN product_variants pv ON pv.id = od.id_variant
+              INNER JOIN products p ON p.id = pv.id_product
+              INNER JOIN product_images pi ON pi.id = (
+                  SELECT id 
+                  FROM product_images  pi
+                  WHERE id_variant = pv.id 
+                  ORDER BY pi.priority ASC 
+                  LIMIT 1
+              )
+              WHERE o.id = " . (int)$cart_id;
 
     $result = $conn->query($query);
 
