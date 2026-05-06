@@ -1,3 +1,8 @@
 API_KEY = 55744203-a81257935140356db6c6e9413
+<<<<<<< HEAD
 
 https://pixabay.com/api/?key=55744203-a81257935140356db6c6e9413&q=gatto&image_type=photo
+=======
+IMG_DESCRIPTION_EXAMPLE = gatto rosso
+https://pixabay.com/api/?key={API_KEY}&q={IMG_DESCRIPTION}&image_type=photo
+>>>>>>> 7a0bc67dd4bbd96c7b8fd682d50fb4841c3c474e
