@@ -27,7 +27,7 @@
         $products[] = $row;
     }
 
-    // Invio dei dati al client in formato JSON
+    //invio prodotti al client
     echo json_encode(["status" => 1,"message" => "prodotti recuperati con successo","products" => $products]);
 
     exit;
