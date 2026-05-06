@@ -18,6 +18,10 @@ $(document).ready(function() {
         });
     });
 
+    $("#btn-cart").on("click",function(){
+        window.location.href = "Progetto-di-fine-anno/ASSETS/cart.html";
+    });
+
     $("#btn-search").on("click", function(){
         const q = $("#search-input").val().trim();
         if(q) window.location.href = "search.html?q=" + encodeURIComponent(q);
