@@ -3,10 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <title>Carrello - DigiShelf</title>
+    <style>
+        .home-icon {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem;
+        }
+        .home-icon a {
+            color: #0d6efd;
+            text-decoration: none;
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+        .home-icon a:hover {
+            transform: scale(1.2);
+        }
+    </style>
 </head>
 <body>
     <p>carrello</p>
+
+    <!-- Link homepage -->
+    <div class="home-icon">
+        <a href="homepage.html" title="Torna alla homepage">
+            <i class="bi bi-house-fill"></i>
+        </a>
+    </div>
 
     <!--collegamento jqeury e js personale-->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
