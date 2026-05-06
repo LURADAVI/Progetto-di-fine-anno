@@ -8,14 +8,16 @@ $sql = "
         p.id,
         p.descriz as product_name,
         SUM(od.quantity) as total_sold,
-        pv.price,
-        pv.discount_percent
+        MIN(pv.price) as price,
+        MIN(pv.discount_percent) as discount_percent
     FROM products p
     JOIN product_variants pv ON p.id = pv.id_product
     JOIN order_details od ON pv.id = od.id_variant
-    GROUP BY p.id, pv.id
+    JOIN orders o ON od.id_order = o.id
+    WHERE o.created_at >= DATE_SUB(NOW(), INTERVAL 1 MONTH)
+    GROUP BY p.id
     ORDER BY total_sold DESC
-    LIMIT 10
+    LIMIT 4
 ";
 
 $result = $conn->query($sql);
