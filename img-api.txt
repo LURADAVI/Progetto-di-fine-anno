@@ -1,0 +1,3 @@
+API_KEY = 55744203-a81257935140356db6c6e9413
+
+https://pixabay.com/api/?key={API_KEY}&q={IMG_DESCRIPTION}&image_type=photo
