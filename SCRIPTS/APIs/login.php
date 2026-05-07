@@ -43,5 +43,8 @@
         $order = $result->fetch_assoc();
         $_SESSION['cart_id'] = $order['id'];
     }
+    else{
+        $_SESSION['cart_id'] = null;
+    }
 
     echo json_encode(["status" => 1,"message" => "Login riuscito"]);

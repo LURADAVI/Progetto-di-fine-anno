@@ -1,14 +1,19 @@
 <?php
-    include "connection.php";
+    include "../connection.php";
     session_start();
 
     //controllare se lo user è loggato o meno
-    if(!isset($_SESSION["user_id"])){
+    if(!isset($_SESSION["cart_id"])){
         echo json_encode(["status"=>-1,"message"=>"user non loggato"]);
         exit;
     }
 
     $cart_id = $_SESSION["cart_id"];
+
+    if($cart_id == null){
+        echo json_encode(["status"=>0,"message"=>"non hai prodotti nel carrello"]);
+        exit;
+    }
     
     //acqusizione dei prodotti dal carrello dello user
     $cart_id = $_SESSION["cart_id"];
@@ -17,7 +22,9 @@
                 p.nome, 
                 p.description, 
                 pv.price, 
-                pi.url_image 
+                pi.url_image
+                pv.current_price,
+                od.quantity
               FROM orders o
               INNER JOIN order_details od ON o.id = od.id_order 
               INNER JOIN product_variants pv ON pv.id = od.id_variant
@@ -29,7 +36,7 @@
                   ORDER BY pi.priority ASC 
                   LIMIT 1
               )
-              WHERE o.id = " . (int)$cart_id;
+              WHERE o.id = " .$cart_id;
 
     $result = $conn->query($query);
 

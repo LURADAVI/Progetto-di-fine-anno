@@ -19,7 +19,7 @@ $(document).ready(function() {
     });
 
     $("#btn-cart").on("click",function(){
-        window.location.href = "Progetto-di-fine-anno/ASSETS/cart.html";
+        window.location.href = "../ASSETS/cart.html";
     });
 
     $("#btn-search").on("click", function(){

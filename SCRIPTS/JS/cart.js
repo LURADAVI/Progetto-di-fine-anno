@@ -4,17 +4,7 @@ $(document).ready(function() {
         type: 'GET',                       
         dataType: 'json',   
         success: function(response) {
-            if(response.status==-1){
-                window.location.replace("../ASSETS/login.html");
-            }
-            else if(response.status==0){
-                //carrello vuoto
-                console.log(response.message);
-            }
-            else{
-                //stampa dinamica dei prodotti sulla pagina
-                getProducts(response.products);
-            }
+            console.log(response);
         },
         error: function(xhr, status, error) {
             console.error("Errore nella chiamata:", error);
