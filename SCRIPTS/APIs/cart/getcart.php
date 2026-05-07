@@ -10,7 +10,7 @@
 
     //controllo se abbiamo un carrello attivo
     if(!isset($_SESSION["cart_id"])){
-        echo json_encode(["status"=>0,"message"=>"non hai un carrello attivo"]);
+        echo json_encode(["status"=>0,"message"=>"non hai nessun prodotto nel carrello"]);
         exit;
     }
     $cart_id = $_SESSION["cart_id"];
@@ -37,8 +37,8 @@
 
     $result = $conn->query($query);
 
-    if($result->num_rows==0){
-        echo json_encode(["status"=>0,"message"=>"non hai prodotti nel carrello"]);
+    if(!$result){
+        echo json_encode(["status"=>-1,"message"=>"errore nella query"]);
         exit;
     }
 

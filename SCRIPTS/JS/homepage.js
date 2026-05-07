@@ -19,7 +19,7 @@ $(document).ready(function() {
     });
 
     $("#btn-cart").on("click",function(){
-        window.location.href = "../ASSETS/cart.html";
+        window.location.replace("../ASSETS/cart.html");
     });
 
     $("#btn-search").on("click", function(){
