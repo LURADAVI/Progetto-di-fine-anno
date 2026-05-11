@@ -10,7 +10,7 @@
         while($row = $result->fetch_assoc()){
             $payment_methods[] = $row;
         }
-        echo json_encode(["status"=>1,"payment_methods"=>$payment_methods]);
+        echo json_encode(["status"=>1,"message"=>$payment_methods]);
         exit();
     }
 
