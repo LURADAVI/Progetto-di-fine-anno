@@ -81,10 +81,24 @@ function showPaymentMethods(data) {
 
     // Azione finale al click su Paga Ora
     $('#confermaPagamento').on('click', function() {
-        if (metodoScelto) {
-            alert("Pagamento avviato con: " + metodoScelto);
-            // Qui invieresti i dati al tuo checkout finale
-            $('#modalPagamento').fadeOut(200);
+       changeOrderStatus();
+    });
+}
+
+//carrello diventa ordine vero e proprio
+function changeOrderStatus(){
+    $.ajax({
+        url: '../SCRIPTS/APIs/cart/confirm-order.php',
+        type: 'POST',
+        dataType: 'json',
+
+        success: function(response) {
+           alert(response.message);
+           window.location.href = "homepage.html";
+        },
+        error: function() {
+            console.error("errore di connessione con la api");
         }
     });
+
 }
