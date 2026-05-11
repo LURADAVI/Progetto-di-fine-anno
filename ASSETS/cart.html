@@ -6,7 +6,7 @@
     <title>Carrello - DigiShelf</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="../STYLES/cart.css">
+    <link rel="stylesheet" href="../ASSETS/STYLES/cart.css">
 </head>
 <body class="bg-light">
 
@@ -27,18 +27,14 @@
         </div>
     </div>
 
-    <div class="modal fade" id="modalPagamento" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Scegli un metodo di pagamento</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <div id="paymentList" class="d-grid gap-2">
-                        </div>
-                </div>
+    <div id="modalPagamento" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="m-0">Scegli come pagare</h5>
+                <span class="btn-close close-btn">&times;</span>
             </div>
+            <div id="paymentList">
+                </div>
         </div>
     </div>
 

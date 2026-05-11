@@ -6,7 +6,7 @@ $(document).ready(function() {
     });
 
     // 2. Chiusura modal (X)
-    $('#closeModal').on('click', function() {
+    $('#modalPagamento .btn-close').on('click', function() {
         $('#modalPagamento').fadeOut(200);
     });
 
@@ -38,9 +38,9 @@ function getPaymentMethods() {
             $container.empty();
 
             if (response.status == 1) {
-                showPaymentMethods(response.data);
+                showPaymentMethods(response.message);
             } else {
-                $container.html('<p>Errore: Metodi non disponibili.</p>');
+                $container.html('<p>'+response.message+'</p>');
             }
         },
         error: function() {
@@ -95,14 +95,18 @@ function changeOrderStatus(){
         dataType: 'json',
 
         success: function(response) {
-           alert(response.message);
-           window.location.href = "homepage.html";
+            if (response.status == -1) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            alert(response.message);
+            window.location.href = "homepage.html";
         },
         error: function() {
             console.error("errore di connessione con la api");
         }
     });
-
 }
 
 function getCart(){
@@ -111,7 +115,13 @@ function getCart(){
         type: 'GET',                       
         dataType: 'json',   
         success: function(response) {
-            console.log(response);
+            if(response.status == -1){
+                window.location.replace("login.html");
+                return;
+            }
+            else{
+                console.log(response.message);
+            }
         },
         error: function(xhr, status, error) {
             console.error("Errore nella chiamata:", error);
