@@ -1,5 +1,5 @@
 <?php
-    include "connection.php";
+    include "../connection.php";
     session_start();
 
     //controllare se lo user è loggato o meno
@@ -8,16 +8,20 @@
         exit;
     }
 
-    $cart_id = $_SESSION["cart_id"];
-    
-    //acqusizione dei prodotti dal carrello dello user
+    //controllo se abbiamo un carrello attivo
+    if(!isset($_SESSION["cart_id"])){
+        echo json_encode(["status"=>0,"message"=>"non hai nessun prodotto nel carrello"]);
+        exit;
+    }
     $cart_id = $_SESSION["cart_id"];
     
     $query = "SELECT 
                 p.nome, 
                 p.description, 
                 pv.price, 
-                pi.url_image 
+                pi.url_image
+                pv.current_price,
+                od.quantity
               FROM orders o
               INNER JOIN order_details od ON o.id = od.id_order 
               INNER JOIN product_variants pv ON pv.id = od.id_variant
@@ -29,12 +33,12 @@
                   ORDER BY pi.priority ASC 
                   LIMIT 1
               )
-              WHERE o.id = " . (int)$cart_id;
+              WHERE o.id = ".$cart_id;
 
     $result = $conn->query($query);
 
-    if($result->num_rows==0){
-        echo json_encode(["status"=>0,"message"=>"non hai prodotti nel carrello"]);
+    if(!$result){
+        echo json_encode(["status"=>-1,"message"=>"errore nella query"]);
         exit;
     }
 

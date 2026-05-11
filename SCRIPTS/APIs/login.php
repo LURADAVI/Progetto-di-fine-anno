@@ -35,7 +35,7 @@
     $_SESSION['user_id'] = $user['id'];
     $_SESSION['logged_in'] = true;
 
-    //salvare id del carrello nella sessione
+    //salvare id del carrello nella sessione se lo abbiamo
     $query = "SELECT id FROM orders WHERE id_user = ".$id." AND id_status =0";
     $result= $conn->query($query);
 
@@ -43,5 +43,5 @@
         $order = $result->fetch_assoc();
         $_SESSION['cart_id'] = $order['id'];
     }
-
+    
     echo json_encode(["status" => 1,"message" => "Login riuscito"]);

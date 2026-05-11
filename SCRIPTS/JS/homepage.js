@@ -20,7 +20,7 @@ $(document).ready(function() {
     });
 
     $("#btn-cart").on("click",function(){
-        window.location.href = "Progetto-di-fine-anno/ASSETS/cart.html";
+        window.location.replace("../ASSETS/cart.html");
     });
 
     $("#btn-search").on("click", function(){
@@ -151,8 +151,4 @@ function showTopProducts(products){
 
     console.log("HTML generato:", html);
     container.html(html);
-}
-
-function viewProduct(id) {
-    window.location.href = "product.html?id=" + id;
 }
