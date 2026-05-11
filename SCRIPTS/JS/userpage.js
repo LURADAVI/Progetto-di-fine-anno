@@ -231,24 +231,39 @@ $(document).ready(function(){
     }
 
     $(document).on("click", ".btn-outline[data-id_addr]", function(){
-    const id_address = $(this).data("id_addr");
+        const id_address = $(this).data("id_addr");
 
-    $.ajax({
-        url: "../SCRIPTS/APIs/set_default_address.php",
-        method: "POST",
-        dataType: "json",
-        data: { id_address: id_address },
-        success: function(response){
-            if(response.status === 1){
-                putAddresses(response.addresses);
-            } else {
-                alert(response.message);
+        $.ajax({
+            url: "../SCRIPTS/APIs/set_default_address.php",
+            method: "POST",
+            dataType: "json",
+            data: { id_address: id_address },
+            success: function(response){
+                if(response.status === 1){
+                    putAddresses(response.addresses);
+                } else {
+                    alert(response.message);
+                }
+            },
+            error: function(xhr, status, error){
+                console.error(error);
             }
-        },
-        error: function(xhr, status, error){
-            console.error(error);
-        }
+        });
     });
-});
+
+    $("#btn-logout").on("click", function(){
+        $.ajax({
+            url: "../SCRIPTS/APIs/logout.php",
+            dataType: "json",
+            success: function(response){
+                if(response.status === 1){
+                    window.location.href = "homepage.html";
+                }
+            },
+            error: function(xhr, status, error){
+                console.error(error);
+            }
+        });
+    });
 
 });
