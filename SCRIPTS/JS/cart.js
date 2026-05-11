@@ -1,58 +1,90 @@
 $(document).ready(function() {
-    // Chiamata AJAX per i prodotti
-    $.ajax({
-        url: '../SCRIPTS/APIs/cart/getcart.php', 
-        type: 'GET',                    
-        dataType: 'json',   
-        success: function(response) {
-            console.log(response);
-            // Se la risposta contiene prodotti, potresti chiamare getProducts(response)
-        },
-        error: function(xhr, status, error) {
-            console.error("Errore nella chiamata:", error);
-        }
+    
+    // 1. Apertura modal e chiamata API
+    $('#pagaBtn').on('click', function() {
+        getPaymentMethods();
     });
 
-    // Inizializziamo la gestione del pagamento
-    getPaymentMethods();
+    // 2. Chiusura modal (X)
+    $('#closeModal').on('click', function() {
+        $('#modalPagamento').fadeOut(200);
+    });
+
+    // 3. Chiusura modal (Cliccando fuori)
+    $(window).on('click', function(event) {
+        if ($(event.target).is('#modalPagamento')) {
+            $('#modalPagamento').fadeOut(200);
+        }
+    });
 });
 
-function getProducts(prodotti){
-    // Logica per stampare i prodotti a video
-}
-
-function getPaymentMethods(){
+/**
+ * Recupera i metodi di pagamento dall'API
+ */
+function getPaymentMethods() {
     const $modal = $('#modalPagamento');
-    const $pagaBtn = $('#pagaBtn');
-    const $closeBtn = $('#closeModal');
-    const $methods = $('.method-option');
+    const $container = $('#paymentList');
 
-    // 1. Apri modal al click sul bottone Paga
-    $pagaBtn.on('click', function() {
-        $modal.css('display', 'flex').hide().fadeIn(300);
-    });
+    $container.html('<p style="text-align:center;">Caricamento...</p>');
+    $modal.css('display', 'flex').hide().fadeIn(250);
 
-    // 2. Chiudi modal al click sulla X
-    $closeBtn.on('click', function() {
-        $modal.fadeOut(300);
-    });
+    $.ajax({
+        url: '../SCRIPTS/APIs/cart/get-payment-methods.php',
+        type: 'GET',
+        dataType: 'json',
+        success: function(response) {
+            $container.empty();
 
-    // 3. Chiudi modal se si clicca fuori dal contenuto (sull'overlay)
-    $(window).on('click', function(event) {
-        if ($(event.target).is($modal)) {
-            $modal.fadeOut(300);
+            if (response.status == 1) {
+                showPaymentMethods(response.data);
+            } else {
+                $container.html('<p>Errore: Metodi non disponibili.</p>');
+            }
+        },
+        error: function() {
+            $container.html('<p style="color:red;">Errore di connessione all\'API.</p>');
         }
     });
+}
 
-    // 4. Gestione della selezione del metodo
-    $methods.on('click', function() {
-        const metodoSelezionato = $(this).data('metodo');
+/**
+ * Mostra i bottoni e gestisce la logica di attivazione del pagamento
+ */
+function showPaymentMethods(data) {
+    const $container = $('#paymentList');
+    let metodoScelto = null;
+
+    // Crea i bottoni per ogni metodo
+    data.forEach(function(metodo) {
+        $container.append(`
+            <button class="method-option" data-name="${metodo.nome}">
+                ${metodo.nome}
+            </button>
+        `);
+    });
+
+    // Aggiunge il tasto finale "Paga Ora"
+    $container.append(`
+        <button id="confermaPagamento" disabled>Paga Ora</button>
+    `);
+
+    // Gestione selezione metodo
+    $('.method-option').on('click', function() {
+        $('.method-option').removeClass('active-selection');
+        $(this).addClass('active-selection');
+
+        metodoScelto = $(this).data('name');
         
-        console.log("Metodo scelto:", metodoSelezionato);
-        alert("Hai selezionato: " + metodoSelezionato);
+        // Attiva il bottone finale
+        $('#confermaPagamento').prop('disabled', false).addClass('ready');
+    });
 
-        // Qui puoi aggiungere logiche future, come reindirizzamenti 
-        // o l'apertura di form specifici per la carta
-        $modal.fadeOut(300);
+    // Azione finale al click su Paga Ora
+    $('#confermaPagamento').on('click', function() {
+        if (metodoScelto) {
+            alert("Pagamento avviato con: " + metodoScelto);
+            // Qui invieresti i dati al tuo checkout finale
+            $('#modalPagamento').fadeOut(200);
+        }
     });
 }
