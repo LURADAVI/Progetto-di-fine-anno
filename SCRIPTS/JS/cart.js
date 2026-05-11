@@ -63,7 +63,7 @@ function showPaymentMethods(data) {
     `;
 
     data.forEach(function(metodo) {
-        selectHTML += `<option value="${metodo.id}" data-name="${metodo.nome}">${metodo.nome}</option>`;
+        selectHTML += `<option value="${metodo.id}" data-name="${metodo.nome}">${metodo.descriz}</option>`;
     });
 
     selectHTML += `</select>`;
