@@ -151,4 +151,8 @@ function showTopProducts(products){
 
     console.log("HTML generato:", html);
     container.html(html);
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 47a7aa1c43fcd2147a8f18352e756fbe22c1c0c7
