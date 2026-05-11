@@ -261,3 +261,6 @@ function filterByCategory(id) {
     bootstrap.Modal.getInstance(document.getElementById('categorieModal'))?.hide();
     searchProducts();
 }
+
+
+
