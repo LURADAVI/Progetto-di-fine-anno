@@ -14,7 +14,6 @@ $sql = "
     JOIN product_variants pv ON p.id = pv.id_product
     JOIN order_details od ON pv.id = od.id_variant
     JOIN orders o ON od.id_order = o.id
-    WHERE o.created_at >= DATE_SUB(NOW(), INTERVAL 1 MONTH)
     GROUP BY p.id
     ORDER BY total_sold DESC
     LIMIT 4
