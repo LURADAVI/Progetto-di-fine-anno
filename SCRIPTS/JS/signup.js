@@ -17,20 +17,24 @@ $(document).ready(function () {
             return;
         }
 
+        // Nasconde eventuali errori precedenti
+        $("#signup-error-banner").addClass("d-none").text("");
+
         $.ajax({
             url: "../SCRIPTS/APIs/signup.php",
             method: "POST",
             data: dati,
-
-            // NON forziamo JSON per evitare crash invisibili
-            dataType: "text",
+            dataType: "json",
 
             success: function (response) {
-                console.log(response);
-                if(response.status === 1){
-                    window.location.href = "homepage.html";
-                } else {
+                if (response.success === 1) {
+                    window.location.href = "../ASSETS/homepage.html";
+                }
+                else {
                     console.error(response.message);
+                    $("#signup-error-banner")
+                        .text(response.message)
+                        .removeClass("d-none");
                 }
             },
 

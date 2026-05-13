@@ -41,6 +41,8 @@
     $password_hash = password_hash($password, PASSWORD_DEFAULT);
 
     // Inserimento utente
+    session_start();
+
     $stmt = $conn->prepare("
         INSERT INTO users (first_name, last_name, email, password, dob, telephone)
         VALUES (?, ?, ?, ?, ?, ?)
@@ -62,6 +64,7 @@
     );
 
     if ($stmt->execute()) {
+        $_SESSION['user_id'] = $conn->insert_id;
         echo json_encode(["success" => 1,"message" => "Registrazione completata"]);
     }
     else{
