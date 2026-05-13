@@ -1,5 +1,8 @@
 $(document).ready(function() {
     
+    // Nasconde il bottone di pagamento inizialmente
+    $('#pagaBtn').hide();
+    
     // 1. Apertura modal e chiamata API
     $('#pagaBtn').on('click', function() {
         getPaymentMethods();
@@ -179,16 +182,57 @@ function getCart(){
         type: 'GET',                       
         dataType: 'json',   
         success: function(response) {
+            console.log(response);
             if(response.status == -1){
+                //user non loggato
                 window.location.replace("login.html");
                 return;
             }
+            //nessun prodotto nel carrello
+            else if(response.status == 0){
+                $('#cartItems').html('<p class="text-muted">Il carrello è vuoto.</p><button id="goHomeBtn" class="btn btn-primary mt-3">Vai alla Homepage</button>');
+                $('#pagaBtn').hide();
+                $('#goHomeBtn').on('click', function() {
+                    window.location.href = "homepage.html";
+                });
+                return;
+            }
             else{
-                console.log(response.message);
+                // Mostra i prodotti del carrello
+                displayCartItems(response.message);
+                // Mostra il bottone di pagamento
+                $('#pagaBtn').show();
             }
         },
         error: function(xhr, status, error) {
             console.error("Errore nella chiamata:", error);
         }
     });
+}
+
+function displayCartItems(items) {
+    const $container = $('#cartItems');
+    $container.empty();
+
+    if (!items || items.length === 0) {
+        $container.html('<p class="text-muted">Il carrello è vuoto.</p>');
+        $('#pagaBtn').hide();
+        return;
+    }
+
+    let html = '<div class="list-group">';
+    items.forEach(function(item) {
+        html += `
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="mb-1">${item.name}</h6>
+                    <small class="text-muted">Quantità: ${item.quantity}</small>
+                </div>
+                <span class="badge bg-primary rounded-pill">€${item.price}</span>
+            </div>
+        `;
+    });
+    html += '</div>';
+
+    $container.html(html);
 }

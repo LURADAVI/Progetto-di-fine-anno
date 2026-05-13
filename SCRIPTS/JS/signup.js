@@ -27,14 +27,11 @@ $(document).ready(function () {
             dataType: "json",
 
             success: function (response) {
-                if (response.success === 1) {
+                if (response.success == 1) {
                     window.location.href = "../ASSETS/homepage.html";
                 }
                 else {
-                    console.error(response.message);
-                    $("#signup-error-banner")
-                        .text(response.message)
-                        .removeClass("d-none");
+                   alert(response.message);
                 }
             },
 
