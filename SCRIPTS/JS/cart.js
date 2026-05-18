@@ -1,10 +1,17 @@
+let selectedAddressId = null;
+
 $(document).ready(function() {
     
     // Nasconde il bottone di pagamento inizialmente
     $('#pagaBtn').hide();
+    $('#pagaBtn').prop('disabled', true);
     
     // 1. Apertura modal e chiamata API
     $('#pagaBtn').on('click', function() {
+        if (!selectedAddressId) {
+            alert('Seleziona un indirizzo di consegna prima di procedere al pagamento.');
+            return;
+        }
         getPaymentMethods();
     });
 
@@ -23,9 +30,7 @@ $(document).ready(function() {
     getCart();
 });
 
-/**
- * Recupera i metodi di pagamento dall'API
- */
+//recupera i metodi di pagamento disponibili
 function getPaymentMethods() {
     const $modal = $('#modalPagamento');
     const $container = $('#paymentList');
@@ -52,9 +57,7 @@ function getPaymentMethods() {
     });
 }
 
-/**
- * Mostra una select e gestisce la logica di attivazione del pagamento
- */
+//mostra i metodi di pagamento
 function showPaymentMethods(data) {
     const $container = $('#paymentList');
     let metodoScelto = null;
@@ -134,7 +137,8 @@ function showPaymentMethods(data) {
 function changeOrderStatus(metodoScelto){
     let paymentData = {
         metodo_id: metodoScelto.id,
-        metodo_nome: metodoScelto.nome
+        metodo_nome: metodoScelto.nome,
+        address_id: selectedAddressId
     };
 
     // Se il metodo non è 0, aggiungi i dati della carta
@@ -198,13 +202,17 @@ function getCart(){
                 return;
             }
             else{
-                // Mostra i prodotti del carrello
+                    // Mostra i prodotti del carrello
                 displayCartItems(response.message);
 
-                //mostra indirizzi dell'utente
-                getUserAddresses();
-                // Mostra il bottone di pagamento
-                $('#pagaBtn').show();
+                // Mostra gli indirizzi solo se ci sono prodotti e l'utente è loggato
+                getUserAddresses().then(function(hasAddresses) {
+                    if (hasAddresses) {
+                        $('#pagaBtn').show();
+                    } else {
+                        $('#pagaBtn').hide();
+                    }
+                });
             }
         },
         error: function(xhr, status, error) {
@@ -214,39 +222,58 @@ function getCart(){
 }
 
 function getUserAddresses(){
-    $.ajax({
-        url: '../SCRIPTS/APIs/cart/get_addresses.php', 
-        type: 'GET',
-        dataType: 'json',
-        success: function(response) {
-            if(response.status == -1){
-                //user non loggato
-                window.location.replace("login.html");
-                return;
-            }  
-            else if(response.status == 0){
-                $('#addressList').html('<p class="text-muted
-">Nessun indirizzo trovato. Aggiungi un indirizzo nelle impostazioni del profilo.</p>');
-                return;
-            } 
-            else{
-                let html = '<ul class="list-group">';
-                response.message.forEach(function(address) {
-                    html += `
-                        <li class="list-group
--item">
-                            ${address.street_name} ${address.house_number}, ${address.city} (${address.postal_code})
-                        </li>
-                    `;
+    return $.Deferred(function(defer) {
+        $('#addressSelectContainer').html('<p class="text-muted">Caricamento indirizzi...</p>');
+
+        $.ajax({
+            url: '../SCRIPTS/APIs/cart/get_addresses.php', 
+            type: 'GET',
+            dataType: 'json',
+            success: function(response) {
+                if(response.status == -1){
+                    window.location.replace("login.html");
+                    defer.resolve(false);
+                    return;
+                } else if(response.status == 0){
+                    $('#addressSelectContainer').html('<p class="text-muted">Nessun indirizzo trovato. Aggiungi un indirizzo nelle impostazioni del profilo.</p>');
+                    $('#pagaBtn').hide();
+                    defer.resolve(false);
+                    return;
+                } else {
+                    renderAddressSelect(response.message);
+                    defer.resolve(true);
+                    return;
                 }
-                );
-                html += '</ul>';
-                $('#addressList').html(html);
+            },
+            error: function(xhr, status, error) {
+                console.error("Errore nella chiamata:", error);
+                $('#addressSelectContainer').html('<p class="text-danger">Errore nel recupero degli indirizzi.</p>');
+                $('#pagaBtn').hide();
+                defer.resolve(false);
             }
-        },
-        error: function(xhr, status, error) {
-            console.error("Errore nella chiamata:", error);
-        }
+        });
+    }).promise();
+}
+
+function renderAddressSelect(addresses) {
+    selectedAddressId = null;
+
+    let selectHTML = `
+        <label for="addressSelect" class="form-label text-start d-block">Indirizzo di consegna</label>
+        <select id="addressSelect" class="form-control mb-3">
+            <option value="">Seleziona un indirizzo</option>
+    `;
+
+    addresses.forEach(function(address) {
+        selectHTML += `<option value="${address.id}">${address.street_name} ${address.house_number}, ${address.city} (${address.postal_code})</option>`;
+    });
+
+    selectHTML += `</select>`;
+    $('#addressSelectContainer').html(selectHTML);
+
+    $('#addressSelect').on('change', function() {
+        selectedAddressId = $(this).val() || null;
+        $('#pagaBtn').prop('disabled', !selectedAddressId);
     });
 }
 

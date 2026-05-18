@@ -1,11 +1,266 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Prodotto - DigiShelf</title>
+    <style>
+        :root {
+            --primary-color-100: #cfe2ff;
+            --primary-color-400: #3d8bfd;
+            --primary-color-500: #0d6efd;
+            --primary-color-600: #0a58ca;
+            --primary-color-800: #052c65;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .navbar .form-control:focus {
+            border-color: var(--primary-color-400);
+            box-shadow: 0 0 0 0.2rem rgba(13,110,253,0.15);
+        }
+
+        .section-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+        }
+
+        /* IMMAGINI */
+        .main-image-wrapper {
+            border-radius: 16px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .thumb {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .thumb:hover,
+        .thumb.active {
+            border-color: var(--primary-color-500);
+        }
+
+        /* VARIANTI - BOTTONI */
+        .variant-btn {
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 6px 14px;
+            background: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .variant-btn:hover {
+            border-color: var(--primary-color-400);
+            color: var(--primary-color-500);
+        }
+
+        .variant-btn.selected {
+            border-color: var(--primary-color-500);
+            background-color: var(--primary-color-100);
+            color: var(--primary-color-800);
+            font-weight: 600;
+        }
+
+        .variant-btn.disabled-variant {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* PREZZO */
+        .price-main {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color-500);
+        }
+
+        .price-original {
+            font-size: 1rem;
+            color: #aaa;
+            text-decoration: line-through;
+        }
+
+        /* ATTRIBUTI */
+        .attr-badge {
+            background-color: var(--primary-color-100);
+            color: var(--primary-color-800);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* CATEGORIA ITEM */
+        .category-item {
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .category-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(13,110,253,0.15) !important;
+        }
+    </style>
 </head>
 <body>
+
+    <!-- MODAL CATEGORIE -->
+    <div class="modal fade" id="categorieModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content rounded-4">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-grid me-2 text-primary"></i>Tutte le categorie
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-3">
+                    <div class="row g-3" id="categories-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top px-4 py-3 mb-4">
+        <a class="navbar-brand me-4" href="homepage.html">
+            <img src="./IMAGES/DigiShelf/logo-name.png" alt="DigiShelf" height="36">
+        </a>
+        <div class="flex-grow-1 me-4">
+            <div class="input-group">
+                <button class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#categorieModal">
+                    <i class="bi bi-grid me-1"></i> Categorie
+                </button>
+                <input type="text" class="form-control" placeholder="Cerca prodotti..." id="search-input">
+                <button class="btn btn-primary" id="btn-search">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-outline-primary" id="btn-login">
+                <i class="bi bi-person fs-5 me-1"></i> Login
+            </button>
+            <button class="btn btn-primary">
+                <i class="bi bi-cart fs-5 me-1"></i> Carrello
+            </button>
+        </div>
+    </nav>
+
+    <div class="container-lg px-4 mb-5">
+
+        <!-- LOADING -->
+        <div id="loading" class="text-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+        </div>
+
+        <!-- PRODOTTO -->
+        <div id="product-container" class="d-none">
+            <div class="row g-4">
+
+                <!-- COLONNA SINISTRA: immagini -->
+                <div class="col-12 col-md-5">
+                    <div class="main-image-wrapper mb-3">
+                        <img src="IMAGES/DigiShelf/logo.png" alt="Prodotto" id="main-image">
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap" id="thumbnails"></div>
+                </div>
+
+                <!-- COLONNA DESTRA: info -->
+                <div class="col-12 col-md-7">
+                    <div class="card section-card p-4">
+
+                        <!-- Brand e seller -->
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="text-muted small" id="product-brand"></span>
+                            <span class="text-muted small">·</span>
+                            <span class="text-muted small">Venduto da <strong id="product-seller"></strong></span>
+                        </div>
+
+                        <!-- Titolo -->
+                        <h2 class="fw-bold mb-3" id="product-title"></h2>
+
+                        <!-- Attributi comuni -->
+                        <div class="d-flex flex-wrap gap-2 mb-4" id="product-attributes"></div>
+
+                        <!-- Selezione varianti -->
+                        <div id="variant-selectors" class="mb-4"></div>
+
+                        <!-- Prezzo -->
+                        <div class="mb-4" id="price-container">
+                            <span class="price-main" id="price-main">—</span>
+                            <span class="price-original ms-2 d-none" id="price-original"></span>
+                            <span class="badge bg-danger ms-2 d-none" id="price-discount"></span>
+                        </div>
+
+                        <!-- Stock -->
+                        <p class="text-muted small mb-3" id="stock-info"></p>
+
+                        <!-- Quantità + Aggiungi al carrello -->
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="input-group" style="width: 120px;">
+                                <button class="btn btn-outline-secondary" id="qty-minus">−</button>
+                                <input type="number" class="form-control text-center" value="1" min="1" id="qty-input" readonly>
+                                <button class="btn btn-outline-secondary" id="qty-plus">+</button>
+                            </div>
+                            <button class="btn btn-primary flex-grow-1" id="btn-add-cart" disabled>
+                                <i class="bi bi-cart-plus me-2"></i>Aggiungi al carrello
+                            </button>
+                        </div>
+
+                        <!-- Descrizione -->
+                        <hr>
+                        <h6 class="fw-semibold mb-2">Descrizione</h6>
+                        <p class="text-muted" id="product-description"></p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRODOTTO NON TROVATO -->
+        <div id="not-found" class="text-center py-5 d-none">
+            <i class="bi bi-exclamation-circle fs-1 text-muted"></i>
+            <p class="mt-3 text-muted">Prodotto non trovato.</p>
+            <a href="homepage.html" class="btn btn-primary mt-2">Torna alla homepage</a>
+        </div>
+
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="../SCRIPTS/JS/product.js"></script>
 </body>
 </html>

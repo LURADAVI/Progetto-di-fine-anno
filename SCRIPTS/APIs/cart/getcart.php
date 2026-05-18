@@ -49,7 +49,7 @@
     }
 
     //invio prodotti al client
-    echo json_encode(["status" => 1,"message" => "prodotti recuperati con successo","products" => $products]);
+    echo json_encode(["status" => 1, "message" => $products, "products" => $products, "info" => "prodotti recuperati con successo"]);
 
     exit;
 ?>
