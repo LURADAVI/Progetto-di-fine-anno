@@ -190,10 +190,10 @@ function getCart(){
             }
             //nessun prodotto nel carrello
             else if(response.status == 0){
-                $('#cartItems').html('<p class="text-muted">Il carrello è vuoto.</p><button id="goHomeBtn" class="btn btn-primary mt-3">Vai alla Homepage</button>');
+                $('#cartItems').html('<p class="text-muted">Il carrello è vuoto.</p><button id="goBuyBtn" class="btn btn-primary mt-3">Vai alla pagina di ricerca</button>');
                 $('#pagaBtn').hide();
-                $('#goHomeBtn').on('click', function() {
-                    window.location.href = "homepage.html";
+                $('#goBuyBtn').on('click', function() {
+                    window.location.href = "search.html";
                 });
                 return;
             }
