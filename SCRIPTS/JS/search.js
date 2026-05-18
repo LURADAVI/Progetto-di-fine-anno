@@ -133,7 +133,7 @@ function showProducts(products, total) {
 
         grid.append(`
             <div class="col">
-                <div class="card product-card p-2 h-100">
+                <div class="card product-card p-2 h-100" onclick="window.location.href='product.html?productid=${p.id}'" style="cursor:pointer;">
                     <img src="${imgSrc}" alt="${p.name}">
                     <div class="card-body px-1 pb-1 pt-2">
                         <p class="text-muted small mb-0">${p.brand || ''}</p>
