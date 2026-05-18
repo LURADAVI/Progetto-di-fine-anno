@@ -181,7 +181,7 @@ function getCart(){
         url: '../SCRIPTS/APIs/cart/getcart.php', 
         type: 'GET',                       
         dataType: 'json',   
-        success: function(response) {
+        success: function(response){
             console.log(response);
             if(response.status == -1){
                 //user non loggato
@@ -200,8 +200,48 @@ function getCart(){
             else{
                 // Mostra i prodotti del carrello
                 displayCartItems(response.message);
+
+                //mostra indirizzi dell'utente
+                getUserAddresses();
                 // Mostra il bottone di pagamento
                 $('#pagaBtn').show();
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error("Errore nella chiamata:", error);
+        }
+    });
+}
+
+function getUserAddresses(){
+    $.ajax({
+        url: '../SCRIPTS/APIs/cart/get_addresses.php', 
+        type: 'GET',
+        dataType: 'json',
+        success: function(response) {
+            if(response.status == -1){
+                //user non loggato
+                window.location.replace("login.html");
+                return;
+            }  
+            else if(response.status == 0){
+                $('#addressList').html('<p class="text-muted
+">Nessun indirizzo trovato. Aggiungi un indirizzo nelle impostazioni del profilo.</p>');
+                return;
+            } 
+            else{
+                let html = '<ul class="list-group">';
+                response.message.forEach(function(address) {
+                    html += `
+                        <li class="list-group
+-item">
+                            ${address.street_name} ${address.house_number}, ${address.city} (${address.postal_code})
+                        </li>
+                    `;
+                }
+                );
+                html += '</ul>';
+                $('#addressList').html(html);
             }
         },
         error: function(xhr, status, error) {
