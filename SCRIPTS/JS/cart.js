@@ -1,183 +1,165 @@
 let selectedAddressId = null;
+let selectedPaymentMethodId = null;
 
 $(document).ready(function() {
-    
-    // Nasconde il bottone di pagamento inizialmente
     $('#pagaBtn').hide();
     $('#pagaBtn').prop('disabled', true);
-    
-    // 1. Apertura modal e chiamata API
+
     $('#pagaBtn').on('click', function() {
         if (!selectedAddressId) {
             alert('Seleziona un indirizzo di consegna prima di procedere al pagamento.');
             return;
         }
-        getPaymentMethods();
-    });
 
-    // 2. Chiusura modal (X)
-    $('#modalPagamento .btn-close').on('click', function() {
-        $('#modalPagamento').fadeOut(200);
-    });
-
-    // 3. Chiusura modal (Cliccando fuori)
-    $(window).on('click', function(event) {
-        if ($(event.target).is('#modalPagamento')) {
-            $('#modalPagamento').fadeOut(200);
+        if (!selectedPaymentMethodId) {
+            alert('Seleziona un metodo di pagamento prima di procedere al pagamento.');
+            return;
         }
+
+        changeOrderStatus();
     });
 
     getCart();
 });
 
-//recupera i metodi di pagamento disponibili
 function getPaymentMethods() {
-    const $modal = $('#modalPagamento');
-    const $container = $('#paymentList');
+    const $container = $('#paymentSelectContainer');
 
-    $container.html('<p style="text-align:center;">Caricamento...</p>');
-    $modal.css('display', 'flex').hide().fadeIn(250);
+    $container.html('<p class="text-muted">Caricamento metodi di pagamento...</p>');
+    $('#paymentDetailsContainer').empty();
+    selectedPaymentMethodId = null;
+    updatePayButtonState();
 
     $.ajax({
         url: '../SCRIPTS/APIs/cart/get-payment-methods.php',
         type: 'GET',
         dataType: 'json',
         success: function(response) {
-            $container.empty();
-
-            if (response.status == 1) {
-                showPaymentMethods(response.message);
-            } else {
-                $container.html('<p>'+response.message+'</p>');
-            }
-        },
-        error: function() {
-            $container.html('<p style="color:red;">Errore di connessione all\'API.</p>');
-        }
-    });
-}
-
-//mostra i metodi di pagamento
-function showPaymentMethods(data) {
-    const $container = $('#paymentList');
-    let metodoScelto = null;
-
-    // Crea la select
-    let selectHTML = `
-        <select id="metodoSelect" class="form-control mb-3">
-            <option value="">Seleziona un metodo di pagamento</option>
-    `;
-
-    data.forEach(function(metodo) {
-        selectHTML += `<option value="${metodo.id}" data-name="${metodo.nome}">${metodo.descriz}</option>`;
-    });
-
-    selectHTML += `</select>`;
-    $container.append(selectHTML);
-
-    // Contenitore per il form della carta
-    $container.append(`<div id="cardFormContainer"></div>`);
-
-    // Aggiunge il tasto finale "Paga Ora"
-    $container.append(`
-        <button id="confermaPagamento" disabled class="btn btn-success w-100 mt-3">Paga Ora</button>
-    `);
-
-    // Gestione cambio metodo di pagamento
-    $('#metodoSelect').on('change', function() {
-        const selectedId = $(this).val();
-        const selectedMetodo = data.find(m => m.id == selectedId);
-
-        if (selectedId && selectedMetodo) {
-            metodoScelto = {
-                id: selectedId,
-                nome: selectedMetodo.nome
-            };
-
-            if (selectedId != 0) {
-                // Mostra il form della carta
-                $('#cardFormContainer').html(`
-                    <div class="mt-3">
-                        <h6>Inserisci i dati della carta</h6>
-                        <input type="text" id="cardNumber" class="form-control mb-2" placeholder="Numero carta" maxlength="16">
-                        <input type="text" id="cardHolder" class="form-control mb-2" placeholder="Intestatario">
-                        <div class="row">
-                            <div class="col-6">
-                                <input type="text" id="cardExpiry" class="form-control mb-2" placeholder="MM/YY">
-                            </div>
-                            <div class="col-6">
-                                <input type="text" id="cardCVV" class="form-control mb-2" placeholder="CVV" maxlength="3">
-                            </div>
-                        </div>
-                    </div>
-                `);
-                $('#confermaPagamento').prop('disabled', false);
-            } else {
-                $('#cardFormContainer').html('');
-                $('#confermaPagamento').prop('disabled', false);
-            }
-        } else {
-            metodoScelto = null;
-            $('#cardFormContainer').html('');
-            $('#confermaPagamento').prop('disabled', true);
-        }
-    });
-
-    // Azione finale al click su Paga Ora
-    $('#confermaPagamento').on('click', function() {
-        if (metodoScelto) {
-            changeOrderStatus(metodoScelto);
-        } else {
-            alert('Seleziona un metodo di pagamento');
-        }
-    });
-}
-
-//carrello diventa ordine vero e proprio
-function changeOrderStatus(metodoScelto){
-    let paymentData = {
-        metodo_id: metodoScelto.id,
-        metodo_nome: metodoScelto.nome,
-        address_id: selectedAddressId
-    };
-
-    // Se il metodo non è 0, aggiungi i dati della carta
-    if (metodoScelto.id != 0) {
-        const cardNumber = $('#cardNumber').val();
-        const cardHolder = $('#cardHolder').val();
-        const cardExpiry = $('#cardExpiry').val();
-        const cardCVV = $('#cardCVV').val();
-
-        if (!cardNumber || !cardHolder || !cardExpiry || !cardCVV) {
-            alert('Completa tutti i campi della carta');
-            return;
-        }
-
-        paymentData.card_number = cardNumber;
-        paymentData.card_holder = cardHolder;
-        paymentData.card_expiry = cardExpiry;
-        paymentData.card_cvv = cardCVV;
-    }
-
-    $.ajax({
-        url: '../SCRIPTS/APIs/cart/confirm-order.php',
-        type: 'POST',
-        dataType: 'json',
-        data: paymentData,
-
-        success: function(response) {
             if (response.status == -1) {
-                window.location.replace("login.html");
+                showLoginPrompt();
                 return;
             }
 
-            alert(response.message);
-            window.location.href = "homepage.html";
+            if (response.status == 0) {
+                $container.html('<p class="text-muted">' + response.message + '</p>');
+                $('#pagaBtn').hide();
+                return;
+            }
+
+            renderPaymentSelect(response.message);
         },
         error: function() {
-            console.error("errore di connessione con la api");
+            $container.html('<p class="text-danger">Errore di connessione all\'API.</p>');
+            $('#pagaBtn').hide();
         }
     });
+}
+
+function renderPaymentSelect(methods) {
+    const $container = $('#paymentSelectContainer');
+    let selectHTML = `
+        <label for="paymentMethodSelect" class="form-label text-start d-block">Metodo di pagamento</label>
+        <select id="paymentMethodSelect" class="form-control mb-3">
+            <option value="">Seleziona un metodo di pagamento</option>
+    `;
+
+    methods.forEach(function(method) {
+        const label = method.descriz || method.nome || method.name || 'Metodo di pagamento';
+        selectHTML += `<option value="${method.id}" data-name="${method.nome || method.name || label}">${label}</option>`;
+    });
+
+    selectHTML += `</select>`;
+    $container.html(selectHTML);
+
+    $('#paymentMethodSelect').on('change', function() {
+        selectedPaymentMethodId = $(this).val() || null;
+        $('#paymentDetailsContainer').empty();
+
+        if (selectedPaymentMethodId && selectedPaymentMethodId != 0) {
+            renderCardForm();
+        }
+
+        updatePayButtonState();
+    });
+}
+
+function renderCardForm() {
+    $('#paymentDetailsContainer').html(`
+        <div class="mt-3">
+            <h6>Inserisci i dati della carta</h6>
+            <input type="text" id="cardNumber" class="form-control mb-2" placeholder="Numero carta" maxlength="16">
+            <input type="text" id="cardHolder" class="form-control mb-2" placeholder="Intestatario">
+            <div class="row">
+                <div class="col-6">
+                    <input type="text" id="cardExpiry" class="form-control mb-2" placeholder="MM/YY">
+                </div>
+                <div class="col-6">
+                    <input type="text" id="cardCVV" class="form-control mb-2" placeholder="CVV" maxlength="3">
+                </div>
+            </div>
+        </div>
+    `);
+}
+
+function updatePayButtonState() {
+    const enabled = Boolean(selectedAddressId && selectedPaymentMethodId);
+    $('#pagaBtn').prop('disabled', !enabled);
+
+    if ($('#paymentSelectContainer').children().length > 0 || $('#addressSelectContainer').children().length > 0) {
+        $('#pagaBtn').show();
+    }
+}
+
+function showLoginPrompt() {
+    clearCheckoutSection();
+
+    $('#cartItems').html(`
+        <p class="text-muted">Devi accedere per vedere il tuo carrello.</p>
+        <button id="goLoginBtn" class="btn btn-primary mt-3">Vai alla pagina di login</button>
+    `);
+
+    $('#pagaBtn').hide();
+
+    $('#goLoginBtn').on('click', function() {
+        window.location.href = "login.html";
+    });
+}
+
+function showEmptyCart() {
+    clearCheckoutSection();
+
+    $('#cartItems').html(`
+        <p class="text-muted">Il carrello è vuoto.</p>
+        <button id="goBuyBtn" class="btn btn-primary mt-3">Vai alla pagina di ricerca</button>
+    `);
+
+    $('#pagaBtn').hide();
+
+    $('#goBuyBtn').on('click', function() {
+        window.location.href = "search.html";
+    });
+}
+
+function showCartWithProducts(items) {
+    displayCartItems(items);
+
+    clearCheckoutSection();
+    getUserAddresses();
+    getPaymentMethods();
+
+    $('#pagaBtn').show();
+    $('#pagaBtn').prop('disabled', true);
+}
+
+function clearCheckoutSection() {
+    selectedAddressId = null;
+    selectedPaymentMethodId = null;
+
+    $('#addressSelectContainer').empty();
+    $('#paymentSelectContainer').empty();
+    $('#paymentDetailsContainer').empty();
+
+    updatePayButtonState();
 }
 
 function getCart(){
@@ -188,31 +170,15 @@ function getCart(){
         success: function(response){
             console.log(response);
             if(response.status == -1){
-                //user non loggato
-                window.location.replace("login.html");
+                showLoginPrompt();
                 return;
             }
-            //nessun prodotto nel carrello
             else if(response.status == 0){
-                $('#cartItems').html('<p class="text-muted">Il carrello è vuoto.</p><button id="goBuyBtn" class="btn btn-primary mt-3">Vai alla pagina di ricerca</button>');
-                $('#pagaBtn').hide();
-                $('#goBuyBtn').on('click', function() {
-                    window.location.href = "search.html";
-                });
+                showEmptyCart();
                 return;
             }
             else{
-                    // Mostra i prodotti del carrello
-                displayCartItems(response.message);
-
-                // Mostra gli indirizzi solo se ci sono prodotti e l'utente è loggato
-                getUserAddresses().then(function(hasAddresses) {
-                    if (hasAddresses) {
-                        $('#pagaBtn').show();
-                    } else {
-                        $('#pagaBtn').hide();
-                    }
-                });
+                showCartWithProducts(response.message);
             }
         },
         error: function(xhr, status, error) {
@@ -231,7 +197,7 @@ function getUserAddresses(){
             dataType: 'json',
             success: function(response) {
                 if(response.status == -1){
-                    window.location.replace("login.html");
+                    showLoginPrompt();
                     defer.resolve(false);
                     return;
                 } else if(response.status == 0){
@@ -273,7 +239,7 @@ function renderAddressSelect(addresses) {
 
     $('#addressSelect').on('change', function() {
         selectedAddressId = $(this).val() || null;
-        $('#pagaBtn').prop('disabled', !selectedAddressId);
+        updatePayButtonState();
     });
 }
 
@@ -289,10 +255,11 @@ function displayCartItems(items) {
 
     let html = '<div class="list-group">';
     items.forEach(function(item) {
+        const itemName = item.name || item.nome || 'Prodotto';
         html += `
             <div class="list-group-item d-flex justify-content-between align-items-center">
                 <div>
-                    <h6 class="mb-1">${item.name}</h6>
+                    <h6 class="mb-1">${itemName}</h6>
                     <small class="text-muted">Quantità: ${item.quantity}</small>
                 </div>
                 <span class="badge bg-primary rounded-pill">€${item.price}</span>
@@ -302,4 +269,53 @@ function displayCartItems(items) {
     html += '</div>';
 
     $container.html(html);
+}
+
+function changeOrderStatus(){
+    const selectedMethod = $('#paymentMethodSelect option:selected');
+    const metodoId = selectedPaymentMethodId;
+    const metodoNome = selectedMethod.data('name') || selectedMethod.text() || '';
+
+    let paymentData = {
+        metodo_id: metodoId,
+        metodo_nome: metodoNome,
+        address_id: selectedAddressId
+    };
+
+    if (metodoId != 0) {
+        const cardNumber = $('#cardNumber').val();
+        const cardHolder = $('#cardHolder').val();
+        const cardExpiry = $('#cardExpiry').val();
+        const cardCVV = $('#cardCVV').val();
+
+        if (!cardNumber || !cardHolder || !cardExpiry || !cardCVV) {
+            alert('Completa tutti i campi della carta');
+            return;
+        }
+
+        paymentData.card_number = cardNumber;
+        paymentData.card_holder = cardHolder;
+        paymentData.card_expiry = cardExpiry;
+        paymentData.card_cvv = cardCVV;
+    }
+
+    $.ajax({
+        url: '../SCRIPTS/APIs/cart/confirm-order.php',
+        type: 'POST',
+        dataType: 'json',
+        data: paymentData,
+
+        success: function(response) {
+            if (response.status == -1) {
+                window.location.replace("login.html");
+                return;
+            }
+
+            alert(response.message);
+            window.location.href = "homepage.html";
+        },
+        error: function() {
+            console.error("errore di connessione con la api");
+        }
+    });
 }
