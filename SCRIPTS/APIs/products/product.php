@@ -42,10 +42,57 @@ while ($row = $res_attrs->fetch_assoc()) {
     $attributes[] = $row;
 }
 
+// Varianti del prodotto
+$query_variants = "
+    SELECT pv.id, pv.price, pv.discount_percent AS discount, pv.stock
+    FROM product_variants AS pv
+    WHERE pv.id_product = $productid
+";
+$res_variants = $conn->query($query_variants);
+
+$variants = [];
+while ($variant = $res_variants->fetch_assoc()) {
+    $variant_id = $variant['id'];
+    
+    // Attributi specifici della variante
+    $query_variant_attrs = "
+        SELECT a.descriz AS attribute, av.descriz AS value
+        FROM variant_attributes AS va
+        INNER JOIN attribute_values AS av ON va.id_attribute_value = av.id
+        INNER JOIN attributes AS a        ON av.id_attribute = a.id
+        WHERE va.id_variant = $variant_id
+    ";
+    $res_variant_attrs = $conn->query($query_variant_attrs);
+    
+    $variant_attrs = [];
+    while ($attr = $res_variant_attrs->fetch_assoc()) {
+        $variant_attrs[] = $attr;
+    }
+    
+    // Immagini della variante
+    $query_images = "
+        SELECT filename
+        FROM product_images
+        WHERE id_variant = $variant_id
+        ORDER BY priority
+    ";
+    $res_images = $conn->query($query_images);
+    
+    $images = [];
+    while ($img = $res_images->fetch_assoc()) {
+        $images[] = $img;
+    }
+    
+    $variant['attributes'] = $variant_attrs;
+    $variant['images'] = $images;
+    $variants[] = $variant;
+}
+
 echo json_encode([
     "status"     => 1,
     "product"    => $product,
     "attributes" => $attributes,
+    "variants"   => $variants,
     "message"    => "informazioni del prodotto"
 ]);
 

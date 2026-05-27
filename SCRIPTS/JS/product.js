@@ -21,7 +21,11 @@ $(document).ready(function () {
         success: function (response) {
             if (response.status === 1) {
                 setProduct(response.product, response.attributes);
-                loadVariants(prodottoId);
+                // Usa le varianti dalla risposta di product.php
+                if (response.variants && response.variants.length > 0) {
+                    variants = response.variants;
+                    buildVariantSelectors(variants);
+                }
             } else {
                 showNotFound();
             }
@@ -64,7 +68,107 @@ $(document).ready(function () {
         const max = currentVariant ? currentVariant.stock : 99;
         if (val < max) $('#qty-input').val(val + 1);
     });
+
+    // Aggiungi al carrello
+    $('#btn-add-cart').on('click', function () {
+        // Verifica che una variante sia selezionata
+        if (!currentVariant) {
+            alert('Selezionare una variante');
+            return;
+        }
+
+        // Verifica login
+        $.ajax({
+            url: '../SCRIPTS/APIs/is_logged.php',
+            type: 'GET',
+            dataType: 'json',
+            success: function (response) {
+                if (response.status === 0) {
+                    // Non loggato, reindirizza al login
+                    window.location.href = '../ASSETS/login.html';
+                } else {
+                    // Loggato, aggiungi al carrello
+                    addToCart();
+                }
+            },
+            error: function () {
+                alert('Errore nella verifica del login');
+            }
+        });
+    });
 });
+
+function addToCart() {
+    console.log("premuto aggiungi al carrello");
+    if (!currentVariant) {
+        console.error('Nessuna variante selezionata');
+        return;
+    }
+
+    const quantity = parseInt($('#qty-input').val());
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('productid');
+
+    const data = {
+        variant_id: currentVariant.id,
+        quantity: quantity
+    };
+
+    console.log('Dati inviati:', data);
+
+    $.ajax({
+        url: '../SCRIPTS/APIs/cart/add-product.php',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify(data),
+        dataType: 'json',
+        success: function (response) {
+            console.log('Risposta ricevuta:', response);
+            if (response.status === 1) {
+                // Successo
+                showCartNotification('Prodotto aggiunto al carrello!');
+                $('#qty-input').val(1); // Reset quantità
+            } else if (response.status === 0) {
+                // Non loggato
+                window.location.href = '../ASSETS/login.html';
+            } else {
+                // Errore
+                alert('Errore: ' + response.message);
+            }
+        },
+        error: function (xhr, status, error) {
+            console.error('Errore AJAX:', error);
+            console.error('XHR:', xhr);
+            console.error('Response Text:', xhr.responseText);
+            alert('Errore nella richiesta: ' + error);
+        }
+    });
+}
+
+function showCartNotification(message) {
+    // Crea un toast notification
+    const toast = `
+        <div class="toast-container position-fixed bottom-0 end-0 p-3">
+            <div class="toast show" role="alert">
+                <div class="toast-header bg-success text-white">
+                    <i class="bi bi-cart-check me-2"></i>
+                    <strong class="me-auto">Carrello</strong>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body">
+                    ${message}
+                </div>
+            </div>
+        </div>
+    `;
+    
+    $('body').append(toast);
+    
+    // Rimuovi il toast dopo 3 secondi
+    setTimeout(function () {
+        $('.toast-container').remove();
+    }, 3000);
+}
 
 function setProduct(product, attributes) {
     $('#product-title').text(product.title);
